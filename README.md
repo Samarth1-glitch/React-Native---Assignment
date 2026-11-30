@@ -27,3 +27,7 @@ card shows its name in an alert.
 
 Category and product images are [Twemoji](https://github.com/jdecked/twemoji) graphics,
 licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+### Assignment 3: Category navigation
+A root Stack holds the tab navigator and one dynamic screen, `category/[id]`. Tapping a
+category opens it. An unknown ID shows "Category not found".
