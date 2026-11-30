@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { Product } from '@/data/products';
@@ -8,13 +9,22 @@ type ProductCardProps = {
 };
 
 export default function ProductCard({ product, onAdd }: ProductCardProps) {
+  const [imageFailed, setImageFailed] = useState(false);
+
   return (
     <View style={styles.card}>
-      <Image
-        source={{ uri: product.image }}
-        style={styles.image}
-        accessibilityLabel={product.name}
-      />
+      {imageFailed ? (
+        <View style={styles.fallback}>
+          <Text style={styles.fallbackText}>Image unavailable</Text>
+        </View>
+      ) : (
+        <Image
+          source={{ uri: product.image }}
+          style={styles.image}
+          accessibilityLabel={product.name}
+          onError={() => setImageFailed(true)}
+        />
+      )}
       <Text style={styles.name} numberOfLines={2}>
         {product.name}
       </Text>
@@ -35,6 +45,7 @@ export default function ProductCard({ product, onAdd }: ProductCardProps) {
 
 const styles = StyleSheet.create({
   card: {
+    flex: 1,
     padding: 12,
     borderRadius: 16,
     borderWidth: 1,
@@ -45,6 +56,17 @@ const styles = StyleSheet.create({
     width: '100%',
     height: 72,
     resizeMode: 'contain',
+  },
+  fallback: {
+    height: 72,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 8,
+    backgroundColor: '#F1F5F9',
+  },
+  fallbackText: {
+    fontSize: 12,
+    color: '#475569',
   },
   name: {
     marginTop: 10,

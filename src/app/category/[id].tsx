@@ -1,5 +1,5 @@
 import { Stack, useLocalSearchParams } from 'expo-router';
-import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, FlatList, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import ProductCard from '@/components/ProductCard';
@@ -19,12 +19,35 @@ export default function CategoryScreen() {
     <SafeAreaView style={styles.safeArea} edges={['left', 'right', 'bottom']}>
       <Stack.Screen options={{ title: category?.name ?? 'Category' }} />
       {category ? (
-        <ScrollView contentContainerStyle={styles.list}>
-          <Text style={styles.heading}>{category.name}</Text>
-          {categoryProducts.map((product) => (
-            <ProductCard key={product.id} product={product} onAdd={handleAdd} />
-          ))}
-        </ScrollView>
+        <FlatList
+          data={categoryProducts}
+          keyExtractor={(item) => item.id}
+          numColumns={2}
+          renderItem={({ item }) => (
+            <View style={styles.column}>
+              <ProductCard product={item} onAdd={handleAdd} />
+            </View>
+          )}
+          columnWrapperStyle={styles.row}
+          contentContainerStyle={styles.list}
+          ListHeaderComponent={
+            <View>
+              <Text style={styles.heading}>{category.name}</Text>
+              <Text style={styles.count}>
+                {categoryProducts.length}{' '}
+                {categoryProducts.length === 1 ? 'item' : 'items'}
+              </Text>
+            </View>
+          }
+          ListEmptyComponent={
+            <View style={styles.empty}>
+              <Text style={styles.title}>No products yet</Text>
+              <Text style={styles.text}>
+                {category.name} has no items right now. Please check back later.
+              </Text>
+            </View>
+          }
+        />
       ) : (
         <View style={styles.message}>
           <Text style={styles.title}>Category not found</Text>
@@ -43,6 +66,22 @@ const styles = StyleSheet.create({
   list: {
     padding: 16,
     gap: 12,
+  },
+  row: {
+    justifyContent: 'space-between',
+  },
+  column: {
+    width: '48.5%',
+  },
+  count: {
+    marginTop: 4,
+    fontSize: 14,
+    color: '#475569',
+  },
+  empty: {
+    alignItems: 'center',
+    paddingVertical: 48,
+    paddingHorizontal: 8,
   },
   heading: {
     fontSize: 22,
