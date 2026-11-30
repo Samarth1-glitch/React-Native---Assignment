@@ -31,3 +31,7 @@ licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 ### Assignment 3: Category navigation
 A root Stack holds the tab navigator and one dynamic screen, `category/[id]`. Tapping a
 category opens it. An unknown ID shows "Category not found".
+
+### Assignment 4: Products and reusable cards
+A typed `products` array links each item to a category through `categoryId`. The category
+screen filters it and renders `ProductCard`s. ADD shows a "cart is coming soon" alert.

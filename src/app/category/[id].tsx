@@ -1,21 +1,30 @@
 import { Stack, useLocalSearchParams } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import ProductCard from '@/components/ProductCard';
 import { categories } from '@/data/categories';
+import { products, type Product } from '@/data/products';
 
 export default function CategoryScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const category = categories.find((item) => item.id === id);
+  const categoryProducts = products.filter((product) => product.categoryId === id);
+
+  const handleAdd = (product: Product) => {
+    Alert.alert(product.name, 'Cart is coming soon.');
+  };
 
   return (
     <SafeAreaView style={styles.safeArea} edges={['left', 'right', 'bottom']}>
       <Stack.Screen options={{ title: category?.name ?? 'Category' }} />
       {category ? (
-        <View style={styles.message}>
-          <Text style={styles.title}>{category.name}</Text>
-          <Text style={styles.text}>Products coming next.</Text>
-        </View>
+        <ScrollView contentContainerStyle={styles.list}>
+          <Text style={styles.heading}>{category.name}</Text>
+          {categoryProducts.map((product) => (
+            <ProductCard key={product.id} product={product} onAdd={handleAdd} />
+          ))}
+        </ScrollView>
       ) : (
         <View style={styles.message}>
           <Text style={styles.title}>Category not found</Text>
@@ -30,6 +39,15 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: '#F5F7FB',
+  },
+  list: {
+    padding: 16,
+    gap: 12,
+  },
+  heading: {
+    fontSize: 22,
+    fontWeight: 'bold',
+    color: '#0F172A',
   },
   message: {
     flex: 1,
