@@ -19,3 +19,11 @@ SDK 58 build from https://expo.dev/go.
 ### Assignment 1: Home shell
 Static Home screen with a row header (name, tagline, location), a search field and a
 scrollable "Shop by Category" introduction. Home and Explore tabs.
+
+### Assignment 2: Interactive Home and category grid
+Controlled search with a Clear button and a "Searching for" preview (no filtering). A
+typed `categories` array drives a two-column grid of reusable `CategoryCard`s. Tapping a
+card shows its name in an alert.
+
+Category and product images are [Twemoji](https://github.com/jdecked/twemoji) graphics,
+licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
