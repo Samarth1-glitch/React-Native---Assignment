@@ -265,11 +265,6 @@ Additional invalid-route proof:
 |---|---|
 | ![Assignment 5 invalid category](docs/screenshots/a5-3-invalid.png) | ![Assignment 5 empty state](docs/screenshots/a5-4-empty.png) |
 
-**Submission tag:** `assignment-5`
-
-## Contributors
-
-- [Samarth1-glitch](https://github.com/Samarth1-glitch) — Samarth Patil
 
 # Test Scenarios
 
