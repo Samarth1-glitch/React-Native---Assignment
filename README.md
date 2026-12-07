@@ -267,6 +267,10 @@ Additional invalid-route proof:
 
 **Submission tag:** `assignment-5`
 
+## Contributors
+
+- [Samarth1-glitch](https://github.com/Samarth1-glitch) — Samarth Patil
+
 # Test Scenarios
 
 | Scenario | Steps | Expected result |
